@@ -1,0 +1,2 @@
+com.beetloop.security.autoconfigure.SecurityAutoConfiguration
+com.beetloop.security.rolepermission.autoconfigure.RolePermissionAutoConfiguration

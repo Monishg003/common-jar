@@ -1,0 +1,11 @@
+security:
+  jwt:
+    enabled: true
+    mode: hmac
+    secret: "01234567890123456789012345678901"
+    issuer: ""
+    audience: ""
+    allowed-token-types: []
+    public-endpoints:
+      - /public/**
+      - /actuator/health

@@ -1,0 +1,34 @@
+security:
+  jwt:
+    enabled: true
+    mode: hmac
+    secret: ${JWT_SECRET:5367566B59703373367639792F423F4528482B4D6251655468576D5A71347437}
+    public-key: |
+#    jwks-uri: https://auth.example.com/.well-known/jwks.json
+    issuer: beetloop-auth
+    audience: beetloop-api
+    allowed-token-types:
+      - ACCESS
+      - SERVICE
+    header: Authorization
+    prefix: "Bearer "
+    correlation-header: X-Correlation-Id
+    trace-header: X-Trace-Id
+    user-id-header: X-UserId
+    permission-prefix: PERMISSION_
+    strip-permission-prefix: true
+    public-endpoints:
+      - /actuator/health
+      - /v3/api-docs/**
+      - /swagger-ui/**
+      - /api/public/**
+
+  # JWT should contain roles only; permissions are resolved from admin-service at request time.
+  role-permissions:
+    enabled: true
+    base-url: ${ADMIN_SERVICE_BASE_URL:http://localhost:8087}
+    lookup-path: /admin/api/v1/roles/{roleId}/permissions
+    fail-closed: true
+    cache:
+      maximum-size: 500
+      expire-after-write: 10m
